@@ -1,32 +1,58 @@
 import { describe, it, expect } from "vitest";
-import { freePrompts, premiumSectors } from "../client/src/data/promptHouse";
+import { allServices } from "../client/src/data/serviceCatalog";
+import { leaders } from "../client/src/data/brand";
 import { pricing, invoiceEnquiry } from "../client/src/data/pricing";
 import { publicPaymentRecipients } from "../build-support/paymentRecipients";
 
-describe("Prompt House launch rules", () => {
-  it("keeps exactly 100 unique free prompts across the agreed sectors", () => {
-    expect(freePrompts).toHaveLength(100);
-    expect(new Set(freePrompts.map(p => p.id)).size).toBe(100);
-    expect(new Set(freePrompts.map(p => p.task)).size).toBe(100);
-    expect(new Set(freePrompts.map(p => p.sector)).size).toBe(11);
-    expect(freePrompts.every(p => p.titleBn && p.task.includes("["))).toBe(
-      true
-    );
-    expect(premiumSectors).toHaveLength(11);
-  });
-  it("uses the owner’s exact pre-VAT prices and a draft-only enquiry", () => {
-    expect(pricing.map(p => p.amount)).toEqual([
-      1000, 500, 30000, 50000, 100000,
+describe("focused AI agent offer", () => {
+  it("lists exactly the four proposed agents and prices", () => {
+    expect(allServices.map(agent => agent.id)).toEqual([
+      "support-agent",
+      "sales-agent",
+      "accounting-agent",
+      "supply-chain-agent",
     ]);
-    expect(pricing.find(p => p.id === "marketing")?.unit).toBe(
-      "for the first 3 months"
-    );
-    const url = new URL(invoiceEnquiry("Prompt & invoice"));
+    expect(pricing.map(item => item.price)).toEqual([
+      "$49 / month",
+      "$99 / month",
+      "$79 / month",
+      "$500–$800 / month",
+    ]);
+    expect(
+      allServices.every(
+        agent =>
+          agent.priceStatus.toLowerCase().includes("proposed") &&
+          agent.capabilities.length >= 4 &&
+          agent.targetFit.length > 20
+      )
+    ).toBe(true);
+  });
+
+  it("keeps early-access enquiries draft-based and explicit", () => {
+    const url = new URL(invoiceEnquiry("Supply Chain Management Agent"));
     expect(url.protocol).toBe("mailto:");
-    expect(url.searchParams.get("subject")).toBe("Prompt & invoice");
-    expect(url.searchParams.get("body")).toContain("VAT rate");
+    expect(url.searchParams.get("subject")).toBe(
+      "Supply Chain Management Agent"
+    );
+    expect(url.searchParams.get("body")).toContain("proposed price");
+    expect(url.searchParams.get("body")).toContain("enabled features");
+  });
+
+  it("contains only the five current leadership roles", () => {
+    expect(leaders).toEqual([
+      { name: "Jannatul Nawim", role: "Chairman", initials: "JN" },
+      { name: "S M Mohidul Islam", role: "MD & CEO", initials: "SM" },
+      {
+        name: "Md Asaduzzaman Khan",
+        role: "Director and Company Secretary",
+        initials: "AK",
+      },
+      { name: "Abdul Kader Khan", role: "Director", initials: "AK" },
+      { name: "Umme Mazrin Nabiha", role: "Director", initials: "UN" },
+    ]);
   });
 });
+
 describe("public payment configuration", () => {
   it("retains allowed recipients and excludes card numbers, local banks and extra keys", () => {
     const result = publicPaymentRecipients(
@@ -51,6 +77,7 @@ describe("public payment configuration", () => {
     expect(parsed.cards).toEqual([]);
     expect(parsed.banks).toEqual([]);
   });
+
   it("rejects other USD banks and malformed input", () => {
     expect(JSON.parse(publicPaymentRecipients("{bad"))).toEqual({});
     expect(

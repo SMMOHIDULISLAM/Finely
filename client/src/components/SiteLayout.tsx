@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
-  ChevronDown,
   Globe2,
   LockKeyhole,
   Menu,
@@ -27,7 +26,6 @@ export function Header() {
   const links = [
     { label: "Home", path: "/" },
     { label: "Services", path: "/services" },
-    { label: "Prompt House", path: "/prompt-house" },
     { label: "About us", path: "/about" },
     { label: "Leadership", path: "/about#leadership" },
     { label: "Contact", path: "/contact" },
@@ -66,9 +64,6 @@ export function Header() {
               aria-current={activeLocation === link.path ? "page" : undefined}
             >
               {link.label}
-              {link.label === "Services" && (
-                <ChevronDown size={13} aria-hidden="true" />
-              )}
             </Link>
           ))}
         </nav>
@@ -143,8 +138,7 @@ export function Footer() {
         </div>
         <div className="footer-links">
           <span>Explore</span>
-          <Link href="/services">Our services</Link>
-          <Link href="/prompt-house">Prompt House</Link>
+          <Link href="/services">AI agents & pricing</Link>
           <Link href="/about">About FinelyBD</Link>
           <Link href="/about#leadership">Our leadership</Link>
         </div>
@@ -213,7 +207,6 @@ export function RouteEffects() {
       "/portal": "Client & Staff Portal",
       "/mobile-app": "FinelyBD on Mobile",
       "/payments": "Payment Information",
-      "/prompt-house": "Prompt House — 100 Free AI Prompts",
     };
     let pageTitle: string | undefined =
       titles[pathAliases[location] || location];

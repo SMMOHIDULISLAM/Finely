@@ -1,8 +1,7 @@
 import PricingSection from "@/components/PricingSection";
 /**
- * Services hub (/services) and individual service pages (/services/:id).
- * Five divisions, twenty-seven services — each service has its own page
- * with description, real-world examples, commitments and capabilities.
+ * AI agent hub (/services) and individual agent pages (/services/:id).
+ * Each agent has proposed pricing, target fit, deliverables and launch terms.
  */
 import { Link } from "wouter";
 import {
@@ -52,18 +51,6 @@ function PageHero({
   );
 }
 
-function DivisionNav() {
-  return (
-    <nav className="division-nav wrap" aria-label="Service divisions">
-      {serviceCategories.map(category => (
-        <a key={category.id} href={`#${category.id}`} className="svc-chip">
-          {category.short}
-        </a>
-      ))}
-    </nav>
-  );
-}
-
 function CategoryBand({ category }: { category: ServiceCategory }) {
   const services = servicesByCategory(category.id);
   return (
@@ -81,21 +68,12 @@ function CategoryBand({ category }: { category: ServiceCategory }) {
         <div className="cat-band-head">
           <div>
             <span className="eyebrow light">
-              <i /> DIVISION{" "}
-              {category.id === "ai-digital"
-                ? "01"
-                : category.id === "finance"
-                  ? "02"
-                  : category.id === "construction"
-                    ? "03"
-                    : category.id === "business"
-                      ? "04"
-                      : "05"}
+              <i /> FINELYBD AI AGENT CATALOG
             </span>
             <h2 id={`cat-${category.id}`}>{category.title}</h2>
             <p className="cat-tagline">{category.tagline}</p>
           </div>
-          <span className="cat-count">{services.length} services</span>
+          <span className="cat-count">{services.length} individual agents</span>
         </div>
         <p className="cat-description">{category.description}</p>
         <div className="cat-services">
@@ -119,9 +97,12 @@ function ServiceCard({ service }: { service: CatalogService }) {
         <span className="service-number">{service.number}</span>
       </div>
       <h3>{service.title}</h3>
+      <strong className="agent-price">{service.monthlyPrice}</strong>
+      <span className="agent-price-status">{service.priceStatus}</span>
       <p>{service.tagline}</p>
+      <span className="agent-target">{service.targetFit}</span>
       <span className="service-card-link">
-        Open service page <ArrowUpRight size={16} />
+        View capabilities <ArrowUpRight size={16} />
       </span>
     </Link>
   );
@@ -131,41 +112,40 @@ export function ServicesPage() {
   return (
     <>
       <PageHero
-        eyebrow="OUR SERVICES"
+        eyebrow="INDIVIDUAL AI AGENTS"
         title={
           <>
-            Five divisions.
+            Four agents.
             <br />
-            <span>Twenty-seven services. One partner.</span>
+            <span>One focused partner.</span>
           </>
         }
-        intro="From AI agents to skyscraper contracts — a multifunctional firm built so that whatever your ambition, there is a desk at FinelyBD that handles it."
+        intro="Customer support, sales, accounting and supply-chain communication—choose the work you want an AI agent to handle. All prices and features are proposed for early access."
       />
-      <DivisionNav />
-      <PricingSection />
       <div className="supporting-content">
         {serviceCategories.map(category => (
           <CategoryBand key={category.id} category={category} />
         ))}
-        <section className="section content-section">
-          <div className="wrap detail-card">
-            <div>
-              <span className="eyebrow">
-                <i /> START WITH A QUESTION
-              </span>
-              <h2>Not sure which service fits?</h2>
-              <p>
-                Tell us what you are trying to solve. We will use the first
-                conversation to understand the context and point you to the
-                right division — or assemble a team across several.
-              </p>
-            </div>
-            <Link className="btn btn-primary" href="/contact">
-              Start a conversation <ArrowRight size={18} />
-            </Link>
-          </div>
-        </section>
       </div>
+      <PricingSection />
+      <section className="section content-section">
+        <div className="wrap detail-card">
+          <div>
+            <span className="eyebrow">
+              <i /> START WITH A WORKFLOW
+            </span>
+            <h2>Not sure which agent fits?</h2>
+            <p>
+              Tell us where inquiries, bookings, bookkeeping or supplier
+              follow-ups are slowing you down. We will help you compare the
+              proposed agents and confirm the right early-access scope.
+            </p>
+          </div>
+          <Link className="btn btn-primary" href="/contact">
+            Discuss your workflow <ArrowRight size={18} />
+          </Link>
+        </div>
+      </section>
     </>
   );
 }
@@ -180,10 +160,10 @@ export function ServiceDetailPage({ params }: { params: { id: string } }) {
             <span className="eyebrow">
               <i /> SERVICE NOT FOUND
             </span>
-            <h2>We could not find that service.</h2>
+            <h2>We could not find that AI agent.</h2>
             <p>
-              It may have been renamed or moved. Browse all five divisions to
-              find what you need.
+              It may have been renamed or moved. Browse the four current agents
+              to find what you need.
             </p>
           </div>
           <Link className="btn btn-primary" href="/services">
@@ -269,8 +249,11 @@ export function ServiceDetailPage({ params }: { params: { id: string } }) {
 
             <aside className="svc-aside">
               <div className="commit-card">
+                <span className="agent-detail-label">PROPOSED EARLY-ACCESS PRICE</span>
+                <strong className="agent-detail-price">{service.monthlyPrice}</strong>
+                <p className="agent-detail-status">{service.priceStatus}</p>
                 <h3>
-                  <ShieldCheck size={20} /> Our commitments
+                  <ShieldCheck size={20} /> Launch commitments
                 </h3>
                 <ul>
                   {service.commitments.map(commitment => (
@@ -284,11 +267,11 @@ export function ServiceDetailPage({ params }: { params: { id: string } }) {
                   className="btn btn-primary btn-block"
                   href={`/contact?service=${service.id}`}
                 >
-                  Discuss this service <ArrowUpRight size={17} />
+                  Request early access <ArrowUpRight size={17} />
                 </Link>
                 <p className="small-note">
-                  Initial enquiries are free. Professional fees are quoted and
-                  agreed before any work begins.
+                  Initial enquiries are free. Proposed pricing, enabled features
+                  and subscription scope are confirmed before work begins.
                 </p>
               </div>
             </aside>

@@ -13,11 +13,7 @@ import {
 } from "lucide-react";
 import { Link } from "wouter";
 import { assets } from "@/data/brand";
-import {
-  allServices,
-  serviceCategories,
-  servicesByCategory,
-} from "@/data/serviceCatalog";
+import { allServices } from "@/data/serviceCatalog";
 import WeatherStrip from "@/components/WeatherStrip";
 
 export default function Home() {
@@ -41,10 +37,10 @@ export default function Home() {
               better <span>humanity.</span>
             </h1>
             <p>
-              An AI-solutions firm: we design, build and deploy AI agents,
-              deliver corporate and international AI projects through our expert
-              network, and teach AI simply — everything we serve, we serve with
-              AI.
+              FinelyBD is focused on one thing: practical AI agents for customer
+              support, sales, accounting and supply-chain communication. Choose
+              the work your business needs done, then start with clear
+              early-access terms.
             </p>
             <div className="hero-buttons">
               <Link href="/services" className="btn btn-mint">
@@ -88,20 +84,6 @@ export default function Home() {
           </a>
         </div>
       </section>
-      <section className="wrap ph-promo" aria-labelledby="prompt-house-intro">
-        <div>
-          <span className="eyebrow">NEW · FINELYBD PROMPT HOUSE</span>
-          <h2 id="prompt-house-intro">One hundred ways to get started.</h2>
-          <p>
-            100 fixed free AI prompts for everyone. Paid custom prompts: ৳500 +
-            VAT each.
-          </p>
-        </div>
-        <Link href="/prompt-house" className="btn btn-primary">
-          Explore Prompt House →
-        </Link>
-      </section>
-
       <WeatherStrip />
 
       <div className="purpose-strip">
@@ -131,64 +113,55 @@ export default function Home() {
           <div className="section-heading">
             <div>
               <span className="eyebrow">
-                <i /> WHAT WE DO
+                <i /> INDIVIDUAL AI AGENTS
               </span>
               <h2>
-                Five divisions.
+                One focus.
                 <br />
-                <span className="muted-heading">
-                  Twenty-seven ways we help.
-                </span>
+                <span className="muted-heading">Four agents for real work.</span>
               </h2>
             </div>
             <div className="heading-aside">
               <p>
-                From AI agents to skyscraper contracts — one multifunctional
-                firm, so whatever your ambition, there is a desk here that
-                handles it.
+                Start with the workflow that costs you time or missed
+                opportunities. All prices and features are proposed for early
+                access and confirmed before subscription.
               </p>
               <Link href="/services" className="text-link">
-                Explore all services <ArrowUpRight size={17} />
+                Compare agents and pricing <ArrowUpRight size={17} />
               </Link>
             </div>
           </div>
-          <div className="divisions-grid">
-            {serviceCategories.map(category => (
-              <Link
-                key={category.id}
-                href={`/services#${category.id}`}
-                className="division-card"
-              >
-                <img
-                  src={category.image}
-                  alt=""
-                  loading="lazy"
-                  width="2048"
-                  height="1152"
-                />
-                <div className="division-card-body">
-                  <span className="division-count">
-                    {servicesByCategory(category.id).length} services
-                  </span>
-                  <h3>{category.title}</h3>
-                  <p>{category.tagline}</p>
+          <div className="agent-home-grid">
+            {allServices.map(service => {
+              const Icon = service.icon;
+              return (
+                <Link
+                  key={service.id}
+                  href={`/services/${service.id}`}
+                  className="agent-home-card"
+                >
+                  <div className="agent-home-top">
+                    <Icon size={25} strokeWidth={1.7} aria-hidden="true" />
+                    <span>{service.number}</span>
+                  </div>
+                  <h3>{service.title}</h3>
+                  <strong>{service.monthlyPrice}</strong>
+                  <p>{service.tagline}</p>
                   <span className="service-card-link">
-                    Explore division <ArrowUpRight size={16} />
+                    View agent <ArrowUpRight size={16} />
                   </span>
-                </div>
-              </Link>
-            ))}
+                </Link>
+              );
+            })}
           </div>
-          <div className="svc-strip" aria-label="All services">
-            {allServices.map(service => (
-              <Link
-                key={service.id}
-                href={`/services/${service.id}`}
-                className="svc-chip"
-              >
-                {service.label}
-              </Link>
-            ))}
+          <div className="agent-bundle-note">
+            <Check size={19} aria-hidden="true" />
+            <p>
+              <strong>Proposed Supply Chain Launch Promotion:</strong> the
+              Supply Chain Management Agent includes both the Sales Agent and
+              Accounting Agent at no extra subscription fee.
+            </p>
           </div>
         </div>
       </section>
@@ -228,8 +201,8 @@ export default function Home() {
             </p>
             <p>
               Across Bangladesh and emerging markets, FinelyBD brings practical
-              expertise to quantitative finance and everyday operations—with a
-              forward-looking, people-first perspective.
+              AI agents to customer conversations and everyday operations—with
+              a forward-looking, people-first perspective.
             </p>
             <div className="approach-values">
               <span>
@@ -277,8 +250,8 @@ export default function Home() {
               <Sparkles size={24} />
               <h3>Shape the solution</h3>
               <p>
-                We define a practical advisory approach around your needs and
-                priorities.
+                We define a practical agent scope around your workflow, volumes
+                and priorities.
               </p>
             </div>
             <div>
@@ -286,8 +259,8 @@ export default function Home() {
               <ArrowUpRight size={26} />
               <h3>Move forward, together</h3>
               <p>
-                Agree the scope, expectations, and professional fees before work
-                begins.
+                Agree the scope, expectations, and proposed subscription terms
+                before work begins.
               </p>
             </div>
           </div>
